@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T23:24:12+00:00",
-  "unique_configs": 57276,
+  "updated_at": "2026-12-07T08:16:14+00:00",
+  "unique_configs": 57321,
   "source_count": 28,
   "successful_sources": 22,
   "export_limited": false,
@@ -14,14 +14,14 @@
     },
     {
       "url": "https://github.com/0xRadikal/Free-v2ray-Configs",
-      "count": 5162,
+      "count": 5201,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/8f5c12afbdb61230.txt"
     },
     {
       "url": "https://github.com/itsyebekhe/PSG",
-      "count": 4231,
+      "count": 4258,
       "retained_previous": false,
       "status": "partial",
       "file": "data/sources/bb3ff307b29e958c.txt"
@@ -36,14 +36,14 @@
     },
     {
       "url": "https://github.com/mahsanet/MahsaFreeConfig",
-      "count": 192,
+      "count": 175,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/912a390c2157c524.txt"
     },
     {
       "url": "https://github.com/iampedii/whitedns-sub",
-      "count": 112,
+      "count": 246,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/4423cb061b5ba1ab.txt"
@@ -58,8 +58,8 @@
     {
       "url": "https://github.com/roosterkid/openproxylist",
       "count": 5,
-      "retained_previous": false,
-      "status": "partial",
+      "retained_previous": true,
+      "status": "failed",
       "file": "data/sources/d0c7441b7c3c9898.txt"
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "url": "https://github.com/zieng2/wl",
-      "count": 126,
+      "count": 105,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/d977156f765badae.txt"
@@ -106,14 +106,14 @@
     },
     {
       "url": "https://github.com/luxxuria/harvester",
-      "count": 103,
+      "count": 292,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/5da05bb27d224999.txt"
     },
     {
       "url": "https://github.com/barry-far/v2ray-config",
-      "count": 7113,
+      "count": 7164,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/261ff046a99ca8a8.txt"
@@ -134,49 +134,49 @@
     },
     {
       "url": "https://github.com/MatinGhanbari/v2ray-configs",
-      "count": 6326,
+      "count": 6101,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/7fff59ede3b6c4b9.txt"
     },
     {
       "url": "https://github.com/SoliSpirit/v2ray-configs",
-      "count": 13803,
+      "count": 13847,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/cd10ac7c14860a84.txt"
     },
     {
       "url": "https://github.com/ripaojiedian/freenode",
-      "count": 20,
+      "count": 7,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/684abb2b3f4bb449.txt"
     },
     {
       "url": "https://github.com/Pawdroid/Free-servers",
-      "count": 299,
+      "count": 294,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/7f4190455dc742ae.txt"
     },
     {
       "url": "https://github.com/Leon406/SubCrawler",
-      "count": 926,
+      "count": 914,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/c1135fd6df37b77a.txt"
     },
     {
       "url": "https://github.com/ermaozi/get_subscribe",
-      "count": 407,
+      "count": 415,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/f50eb0cc2d65670c.txt"
     },
     {
       "url": "https://github.com/peasoft/NoMoreWalls",
-      "count": 306,
+      "count": 287,
       "retained_previous": false,
       "status": "ok",
       "file": "data/sources/816ada3b6a73fdbd.txt"
