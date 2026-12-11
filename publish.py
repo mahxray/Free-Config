@@ -67,6 +67,62 @@ def write_snapshot(value, directory, now=None):
     return status["count"]
 
 
+def fetch_bytes(url, limit=1_000_000):
+    request = urllib.request.Request(url, headers={"User-Agent": "Lord-Public-Feed/1"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("source size")
+    return raw
+
+
+def publish_personal(directory, fetch=fetch_bytes):
+    origin = "https://mhxbot.sashabikee.ir"
+    manifest = json.loads(fetch(origin + "/lord/v1/public-subscriptions"))
+    if not isinstance(manifest, dict) or manifest.get("version") != 1:
+        raise ValueError("personal manifest")
+    items = manifest.get("subscriptions")
+    if not isinstance(items, list) or len(items) > 2000:
+        raise ValueError("personal capacity")
+    root = Path(directory).resolve() / "personal"
+    if root.is_symlink():
+        raise ValueError("personal directory")
+    payloads = {}
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("personal item")
+        ident, revision = item.get("id"), item.get("revision")
+        if not isinstance(ident, str) or not re.fullmatch(r"[a-f0-9]{32}", ident) or ident in payloads:
+            raise ValueError("personal identity")
+        if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{64}", revision):
+            raise ValueError("personal revision")
+        target = root / (ident + ".txt")
+        if target.is_symlink():
+            raise ValueError("personal file")
+        raw = target.read_bytes() if target.exists() else b""
+        if hashlib.sha256(raw).hexdigest() != revision:
+            raw = fetch(origin + "/lord/public/" + ident + ".txt")
+        if hashlib.sha256(raw).hexdigest() != revision:
+            raise ValueError("personal content revision")
+        lines = base64.b64decode(raw.strip(), validate=True).decode().splitlines()
+        if not 1 <= len(lines) <= 50 or any(len(line) > 8192 or not re.fullmatch(r"(?:vless|vmess|trojan|ss)://\S+", line) for line in lines):
+            raise ValueError("personal content")
+        payloads[ident] = raw
+    # Validate every download before changing any generated file.
+    root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".publish-", dir=root.parent) as temporary:
+        for ident, raw in payloads.items():
+            source = Path(temporary) / (ident + ".txt")
+            source.write_bytes(raw)
+            source.replace(root / source.name)
+    for target in root.iterdir():
+        if re.fullmatch(r"[a-f0-9]{32}\.txt", target.name) and target.stem not in payloads:
+            if target.is_symlink() or target.resolve().parent != root.resolve():
+                raise ValueError("personal removal path")
+            target.unlink()
+    return len(payloads)
+
+
 def main():
     request = urllib.request.Request(SOURCE_URL, headers={"Accept": "application/json", "User-Agent": "Lord-Public-Feed/1"})
     with urllib.request.urlopen(request, timeout=20) as response:
@@ -75,6 +131,7 @@ def main():
         raise ValueError("source too large")
     count = write_snapshot(json.loads(raw), Path(__file__).resolve().parent)
     print("Published connection-tested configs:", count)
+    print("Personal subscriptions:", publish_personal(Path(__file__).resolve().parent))
 
 
 if __name__ == "__main__":
